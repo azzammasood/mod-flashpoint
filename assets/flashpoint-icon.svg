@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Flashpoint Handoff icon">
+  <defs>
+    <linearGradient id="bg" x1="160" y1="96" x2="864" y2="928" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#171c2f"/>
+      <stop offset="0.52" stop-color="#20284b"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="flare" x1="309" y1="229" x2="709" y2="799" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffdd55"/>
+      <stop offset="0.44" stop-color="#ff6a2a"/>
+      <stop offset="1" stop-color="#e11d48"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="326" fill="none" stroke="#38bdf8" stroke-width="38" stroke-dasharray="58 34" opacity="0.72"/>
+  <path d="M512 186c28 90 86 134 154 204 74 77 103 173 74 268-36 118-134 186-228 186s-192-68-228-186c-29-95 0-191 74-268 68-70 126-114 154-204Z" fill="url(#flare)" filter="url(#shadow)"/>
+  <path d="M455 717c-62-28-94-82-88-147 4-48 31-94 77-140 32-32 53-63 68-101 15 38 36 69 68 101 46 46 73 92 77 140 6 65-26 119-88 147 12-43 1-78-25-111-14-18-24-39-32-63-8 24-18 45-32 63-26 33-37 68-25 111Z" fill="#fff7ed" opacity="0.96"/>
+  <path d="M292 512h440" stroke="#0f172a" stroke-width="50" stroke-linecap="round" opacity="0.2"/>
+  <path d="M326 512h372" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+  <path d="M594 401l104 111-104 111" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

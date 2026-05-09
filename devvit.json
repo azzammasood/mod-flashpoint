@@ -1,0 +1,22 @@
+{
+  "name": "mod-flashpoint",
+  "media": {
+    "dir": "assets"
+  },
+  "marketingAssets": {
+    "icon": "assets/$devvit_icon.png"
+  },
+  "dev": {
+    "subreddit": "modflashpointtest"
+  },
+  "blocks": {
+    "entry": "src/main.ts",
+    "triggers": [
+      "onCommentCreate",
+      "onCommentReport",
+      "onPostReport",
+      "onAutomoderatorFilterComment",
+      "onAutomoderatorFilterPost"
+    ]
+  }
+}

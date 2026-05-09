@@ -1,0 +1,20 @@
+{
+  "name": "mod-flashpoint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Devvit moderation tool that watches volatile Reddit threads and creates practical shift handoff briefs for mod teams.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "devvit playtest modflashpointtest",
+    "upload": "devvit upload",
+    "check": "npm run build"
+  },
+  "dependencies": {
+    "@devvit/public-api": "^0.12.22"
+  },
+  "devDependencies": {
+    "devvit": "^0.12.22",
+    "typescript": "^5.5.4"
+  }
+}
