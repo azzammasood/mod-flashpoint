@@ -2,79 +2,49 @@
 
 Shift-ready incident briefs for volatile Reddit threads.
 
-Flashpoint Handoff is a Reddit Devvit mod tool that helps moderators watch a risky live thread before it overwhelms the team. A moderator can mark a post as a flashpoint, set local thresholds, and let the app track comment velocity, reports, Automoderator filters, sensitive keyword hits, and repeated participant activity. When the thread crosses a threshold, Flashpoint sends a structured Modmail brief with the signal counts, risk level, repeated participants, moderator notes, and suggested next actions.
-
-![Flashpoint Handoff icon](assets/$devvit_icon.png)
-
-## Hackathon Category
-
-**Best New Mod Tool**
-
-This project is built for the Reddit Mod Tools and Migrated Apps Hackathon. It is not a port of an existing bot. It is a new Devvit-native workflow focused on live thread escalation and moderator shift handoff.
-
-## The Problem
-
-Many moderation incidents do not begin as an obvious queue problem. They begin inside one fast-moving thread:
-
-- A news post starts attracting heated comments.
-- A local/community thread gets brigaded.
-- Reports arrive faster than mods can review them.
-- Automoderator starts filtering repeated risky comments.
-- One or two users keep escalating the discussion.
-- The next moderator shift has no quick context for what happened.
-
-Flashpoint Handoff gives moderators a practical way to say: **watch this thread, summarize the signals, and hand the situation to the team before it gets messy.**
+Flashpoint Handoff helps mod teams watch a risky live thread, understand why it is escalating, and hand off the situation with enough context for the next moderator to act quickly. It is built for the moments when a post starts moving faster than the team can comfortably review: sudden comment spikes, repeated reports, Automoderator filters, sensitive keyword hits, or a few users repeatedly driving the discussion off course.
 
 ## What It Does
 
-- Adds post menu actions:
-  - **Flashpoint: Watch post**
-  - **Flashpoint: Status check**
-  - **Flashpoint: Send handoff brief**
-  - **Flashpoint: Stop watching**
-- Adds subreddit-level fallback actions:
-  - **Flashpoint: Start watch**
-  - **Flashpoint: Status by URL**
-  - **Flashpoint: Send brief**
-  - **Flashpoint: Stop watch**
-  - **Flashpoint: Test app**
-- Tracks live thread signals with Devvit triggers and Redis.
-- Sends structured Modmail briefs for automatic alerts or manual handoffs.
-- Supports per-watch thresholds for comments, reports, keyword hits, and Automoderator filters.
-- Supports subreddit settings for defaults, sensitive keywords, alert cooldown, and optional auto-locking.
-- Uses no external services, no API keys, and no hosted backend.
+Moderators can mark any post as a flashpoint directly from the post menu. Flashpoint then tracks live thread signals inside a configurable monitoring window and sends structured Modmail briefs when thresholds are crossed or when a mod requests a status snapshot.
 
-## Why It Stands Out
+Core actions:
 
-This is not a general modqueue triage dashboard. Existing tools can help prioritize reported items. Flashpoint Handoff is narrower and more operational: it watches a **specific live discussion** that moderators already suspect may become a flashpoint.
+- **Flashpoint: Watch post** starts monitoring a thread.
+- **Flashpoint: Status check** sends a current status snapshot to Modmail.
+- **Flashpoint: Send handoff brief** sends a shift-ready moderator brief.
+- **Flashpoint: Stop watching** stops monitoring the thread.
 
-That makes it useful for:
+Subreddit-level actions are also available for URL-based workflows, so moderators can manage a thread by pasting a post URL when they are working from Modmail, chat, or another moderation surface.
 
-- News communities
-- Local subreddits
-- Political discussions
-- Sports game threads
-- Creator communities
-- Support communities
-- Gaming communities
-- Any subreddit with live high-velocity posts
+## Why Mods Need It
 
-## Modmail Brief Format
+Many moderation incidents begin inside one fast-moving thread before they become obvious in the modqueue. By the time reports pile up, the team may already be missing context:
 
-Briefs include:
+- What changed in the last few minutes?
+- Is this a comment-volume spike, a report spike, or both?
+- Are the same users repeatedly escalating the thread?
+- Did Automoderator start filtering related comments?
+- What should the next moderator check first?
+
+Flashpoint Handoff turns those signals into a concise operational brief.
+
+## Modmail Briefs
+
+Each brief is organized for quick scanning:
 
 - Thread link
 - Current status
 - Trigger reason
 - Risk level and incident score
 - Monitoring window
-- Signal counts
+- Comment, report, keyword, and Automoderator signal counts
 - Most active authors
 - Repeated participants
 - Moderator handoff note
-- Suggested actions based on the signals
+- Suggested next actions
 
-Example sections:
+Example:
 
 ```text
 Flashpoint Handoff Brief
@@ -84,11 +54,6 @@ Status: Attention needed: 3 comments, 3 keyword hits
 Trigger: Manual moderator handoff
 Risk level: Medium (9 point incident score)
 
-Monitoring Window
-- Window: 10 minutes
-- Watched since: 2026-05-09T12:40:00.000Z
-- Started by: azzamnow
-
 Signals
 - Comments: 3
 - Reports: 0
@@ -96,11 +61,63 @@ Signals
 - Automoderator filters: 0
 
 Participants
-- Most active authors: u/azzamnow (3)
-- Repeated participants: u/azzamnow (3)
+- Most active authors: u/example (3)
+- Repeated participants: u/example (3)
 ```
 
-## Tech Stack
+## Configuration
+
+Communities can adjust Flashpoint Handoff for their own moderation style:
+
+- Default comment burst threshold
+- Default report threshold
+- Default monitoring window
+- Default sensitive keyword threshold
+- Sensitive keyword list
+- Automatic alert cooldown
+- Optional auto-lock behavior for severe incidents
+
+Auto-lock is disabled by default and must be explicitly enabled by the community.
+
+## Privacy And Reliability
+
+Flashpoint Handoff is intentionally lightweight:
+
+- No external services
+- No external API keys
+- No hosted backend
+- No AI dependency
+- Community-scoped Redis state
+- Native Devvit triggers, settings, menu actions, Reddit API, and Modmail
+
+The app only tracks the operational signals needed to brief moderators on watched threads.
+
+## Good Fits
+
+Flashpoint Handoff is useful for communities that regularly handle high-velocity or high-stakes discussions, including:
+
+- News communities
+- Local subreddits
+- Political discussions
+- Sports game threads
+- Creator communities
+- Gaming communities
+- Support communities
+- Event or AMA threads
+
+## Demo Flow
+
+1. Open a test post.
+2. Select **Flashpoint: Watch post** from the post menu.
+3. Set low demo thresholds.
+4. Add comments or trigger keywords inside the monitoring window.
+5. Use **Flashpoint: Status check** to generate a status snapshot.
+6. Use **Flashpoint: Send handoff brief** to generate the shift handoff.
+7. Open Modmail and review the structured brief.
+
+## Technical Overview
+
+Flashpoint Handoff is built with:
 
 - Reddit Developer Platform
 - Devvit
@@ -112,82 +129,7 @@ Participants
 - Modmail notifications
 - Subreddit app settings
 
-## Project Structure
+## Source
 
-```text
-.
-├── assets/
-│   ├── $devvit_icon.png
-│   └── flashpoint-icon.svg
-├── src/
-│   └── main.ts
-├── devvit.json
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── README.md
-```
-
-## Local Setup
-
-Install dependencies:
-
-```sh
-npm install
-```
-
-Log into Devvit:
-
-```sh
-npx devvit login
-```
-
-Build/typecheck:
-
-```sh
-npm run build
-```
-
-Start playtest:
-
-```sh
-npm run dev
-```
-
-The current playtest subreddit is configured as:
-
-```text
-r/modflashpointtest
-```
-
-## Demo Flow
-
-1. Open a test post in the playtest subreddit.
-2. Open the post overflow menu.
-3. Choose **Flashpoint: Watch post**.
-4. Set low demo thresholds:
-   - Comments: `2`
-   - Reports: `1`
-   - Keyword hits: `1`
-   - Automoderator filters: `1`
-   - Window: `10`
-   - Auto-lock: `false`
-5. Add a few comments, including a sensitive keyword such as `raid`.
-6. Use **Flashpoint: Status check** to send a status snapshot.
-7. Use **Flashpoint: Send handoff brief** to demonstrate the shift handoff.
-8. Open Modmail and show the structured Flashpoint brief.
-
-## Notes About Icons
-
-The app has a custom Flashpoint icon configured as a Devvit marketing asset. Reddit’s current standard-post action menu still renders Devvit actions with the generic Devvit action icon in the row. The custom icon is used for app identity/App Directory presentation rather than per-menu-row icons in this SDK version.
-
-## Current Limitations
-
-- The post menu actions must be visible to all users in the Reddit client because moderator-scoped post actions were hidden in testing. The action handlers verify moderator status before doing moderator-only work.
-- Modmail briefs summarize tracked signals after the app starts watching a post; they do not retroactively analyze all old comments.
-- Auto-lock is disabled by default and must be explicitly enabled in subreddit settings.
-
-## Submission Pitch
-
-Flashpoint Handoff helps Reddit moderators mark risky live threads as flashpoints, monitor escalation signals like comment velocity, reports, Automoderator filters, keyword hits, and repeated participants, then send concise Modmail handoff briefs before the thread overwhelms the team.
+GitHub: https://github.com/azzammasood/mod-flashpoint
 
